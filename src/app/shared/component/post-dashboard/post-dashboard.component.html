@@ -1,0 +1,27 @@
+ <div class="row mt-4">
+    <div class="col-12">
+        <h2 class="text-center">
+            Add Posts
+            <button mat-mini-fab color="accent" (click)="onPostAdd()">
+                <mat-icon>add</mat-icon>
+            </button>
+        </h2>
+    </div>
+
+    <div class="col-md-6 offset-3 d-flex flex-column-reverse" *ngIf= "postsArr.length < 0 ; else noPost">
+       <app-post-card 
+       (remmovePostEvent)="onPostRemove($event)"
+       *ngFor="let post of postsArr"
+       [postObj]="post"
+       >
+       </app-post-card> 
+    </div>
+
+    <ng-template #noPost>
+        <p class="alert alert-info">
+            No Post Avialable
+        </p>
+    </ng-template>
+</div> 
+
+{{postsArr.length| json}}

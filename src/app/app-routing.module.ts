@@ -1,7 +1,13 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
+import { PostDashboardComponent } from './shared/component/post-dashboard/post-dashboard.component';
+import { PostCardComponent } from './shared/component/post-card/post-card.component';
 
-const routes: Routes = [];
+const routes: Routes = [
+  {path : 'post-dashboard',component :PostDashboardComponent },
+  {path : '',redirectTo : 'post-dashboard',pathMatch:'full' },
+  {path : 'post-card',component :PostCardComponent }
+];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
